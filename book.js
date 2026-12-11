@@ -55,6 +55,20 @@
       speechSynthesis.speak(u);
     } catch (e) {}
   }
+  /* baked word audio, one shared bank for every book; device voice if it is missing */
+  var WORD_BASE = 'https://mrjkorea.github.io/mrj-readers-words/w/';
+  function slug(w) {
+    return (w || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  }
+  function sayWord(txt) {
+    var s = slug(txt);
+    if (!s) return speak(txt);
+    stopAudio();
+    var a = new Audio(WORD_BASE + s + '.mp3');
+    audio = a;
+    a.onerror = function () { audio = null; speak(txt); };
+    a.play().catch(function () { audio = null; speak(txt); });
+  }
 
   /* ---------- word rendering ---------- */
   function tokens(t) { return (t || '').match(/[A-Za-z0-9'’\-]+|[^A-Za-z0-9'’\-\s]+|\s+/g) || []; }
@@ -68,7 +82,7 @@
         s.dataset.w = t.replace(/[^A-Za-z'’\-]/g, '');
         s.addEventListener('click', function (e) {
           e.stopPropagation();
-          speak(s.dataset.w);
+          sayWord(s.dataset.w);
           if (S.read) markReadWord(page, s.dataset.i);
         });
         host.appendChild(s);
