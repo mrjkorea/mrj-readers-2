@@ -415,7 +415,7 @@
       $('.bcover img').src = asset('cover.jpg');
       $('.bcover .chip').textContent = 'Level ' + B.level;
       $('.bcover h1').textContent = B.title;
-      $('.bcover p').textContent = B.pages.length + ' pages · ' + (B.skills.say ? 'listen, read, quiz, speak' : 'listen, read, quiz');
+      $('.bcover p').textContent = B.pages.length + ' pages · ' + steps.map(function (s) { return { listen: 'listen', read: 'read', song: 'sing', quiz: 'quiz', say: 'speak' }[s]; }).join(', ');
       $('.back').onclick = function () { location.href = '../../index.html'; };
       $('#open').onclick = function () { $('#cover').classList.add('hidden'); $('#main').classList.remove('hidden'); go(0); };
       $('#help').onclick = howTo;
